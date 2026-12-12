@@ -175,7 +175,7 @@ UCM sekarang dikemas sebagai **bundle DSH** yang dapat diinstall melalui `plugin
    Atau melalui UI: **Plugins > Add plugin** → pilih folder repo ini.
 
 3. **Verifikasi instalasi**
-   Pastikan bundle `@local/ucm-skill` muncul di **Plugins** dan agent preset `ucm` tersedia untuk dipilih dalam komposisi agent.
+   Pastikan bundle `@asepdev/ucm-skill` muncul di **Plugins** dan agent preset `ucm` tersedia untuk dipilih dalam komposisi agent.
 
 4. **Aktifkan agent preset UCM**
    Pilih preset `ucm` saat membuat sesi agent baru, atau tambahkan preset `ucm` ke komposisi agent yang ada.
@@ -195,9 +195,6 @@ UCM sekarang dikemas sebagai **bundle DSH** yang dapat diinstall melalui `plugin
 | `SKILL.md` | Definisi skill UCM (workflow instruksi untuk agen) |
 | `README.md` | Dokumentasi pengguna ini |
 
-### Catatan keamanan
-
-File `ghp.txt` (token GitHub) **tidak di-commit** ke repository — sudah tercantum di `.gitignore`. Jangan menambahkan kembali file tersebut.
 
 ---
 
