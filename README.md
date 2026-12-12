@@ -157,10 +157,47 @@ Gunakan bahasa sederhana. Jangan membuang seluruh berkas memori kecuali diminta.
 
 ## Instalasi di DSH
 
-1. Salin berkas `SKILL.md` ke profil atau direktori skill DSH Anda.
-2. Aktifkan skill melalui pengaturan profil DSH.
-3. Saat memulai tugas coding, panggil skill dengan namanya: `universal-coding-memory`.
-4. Agen akan menjalankan alur Awal Sesi untuk memulihkan konteks proyek dari `.ucm/`.
+UCM sekarang dikemas sebagai **bundle DSH** yang dapat diinstall melalui `plugin_manager`, bukan sekadar menyalin `SKILL.md`.
+
+### Langkah instalasi
+
+1. **Clone repository ini**
+   ```powershell
+   git clone https://github.com/asepdev/ucm-skill.git
+   cd ucm-skill
+   ```
+
+2. **Install bundle melalui DSH**
+   Buka DSH, lalu jalankan perintah berikut (ganti `<path-ke-folder>` dengan path absolut ke folder repo ini):
+   ```powershell
+   plugin_manager action: install_bundle, target: "<path-ke-folder-ucm-skill>"
+   ```
+   Atau melalui UI: **Plugins > Add plugin** → pilih folder repo ini.
+
+3. **Verifikasi instalasi**
+   Pastikan bundle `@local/ucm-skill` muncul di **Plugins** dan agent preset `ucm` tersedia untuk dipilih dalam komposisi agent.
+
+4. **Aktifkan agent preset UCM**
+   Pilih preset `ucm` saat membuat sesi agent baru, atau tambahkan preset `ucm` ke komposisi agent yang ada.
+
+5. **Gunakan skill UCM**
+   Saat memulai tugas coding, aktifkan skill dengan namanya: `universal-coding-memory`. Agen akan menjalankan alur Awal Sesi untuk memulihkan konteks proyek dari `.ucm/`.
+
+### Struktur bundle
+
+| Berkas | Fungsi |
+|---|---|
+| `package.json` | Manifes bundle dengan `dsh.bundle.patch` |
+| `cordis.patch.yml` | Patch Cordis: memasukkan agent preset `ucm` dengan persona UCM |
+| `index.js` | Host entry point untuk bundle |
+| `locale/en.json` | Metadata tampilan: title, description, detail |
+| `icon.svg` | Ikon bundle |
+| `SKILL.md` | Definisi skill UCM (workflow instruksi untuk agen) |
+| `README.md` | Dokumentasi pengguna ini |
+
+### Catatan keamanan
+
+File `ghp.txt` (token GitHub) **tidak di-commit** ke repository — sudah tercantum di `.gitignore`. Jangan menambahkan kembali file tersebut.
 
 ---
 
