@@ -1,0 +1,169 @@
+# Universal Coding Memory (UCM) — Dokumentasi Pengguna
+
+Skill **Universal Coding Memory (UCM)** adalah workflow skill untuk DeepSeek Harness (DSH) yang menjaga memori proyek portable, sehingga agen AI yang berbeda dapat melanjutkan pekerjaan tanpa terus-menerus menemukan kembali seluruh konteks proyek.
+
+UCM adalah **workflow, bukan sumber kebenaran alternatif**. Kode sumber, konfigurasi, tes, dan perilaku runtime yang ada di repository tetap otoritatif.
+
+---
+
+## Kapan mengaktifkan UCM
+
+Aktifkan UCM saat:
+
+- Memulai pekerjaan di repository yang sudah ada
+- Berpindah model, IDE, harness, atau agen
+- Melanjutkan pekerjaan setelah jeda
+- Merencanakan implementasi yang substansial
+- Mengubah arsitektur, dependensi, API, model data, atau konvensi
+- Menyelesaikan bug yang penyebab atau triknya mungkin berguna nanti
+- Mengakhiri sesi coding atau menyerahkan pekerjaan ke agen lain
+
+---
+
+## Aturan keamanan dan integritas (wajib)
+
+1. Jangan mencari fakta proyek, tugas selesai, hasil tes, atau keputusan yang diimprovisasikan.
+2. Periksa repository sebenarnya sebelum mengandalkan memori.
+3. Asumsikan memori mungkin ketinggalan zaman. Verifikasi klaim yang relevan terhadap kode sumber, konfigurasi, tes, dan status Git.
+4. Jangan masukkan rahasia, kredensial, API key, token, private key, data pribadi, atau data rahasia pelanggan ke dalam memori.
+5. Jangan menimpa memori proyek yang ada saat inisialisasi. Cadangkan atau gabung hanya dengan persetujuan eksplisit pengguna.
+6. Jangan secara diam-diam membatalkan keputusan yang telah diterima. Ajukan keputusan pengganti dengan rasional dan dampak.
+7. Perbarikan secara ringkas dan relevan tugas. Jangan menyalin seluruh berkas kode atau log besar ke memori.
+8. Jangan tandai pekerjaan selesai sampai implementasi ada dan verifikasi yang sesuai telah dilakukan. Label tes yang belum dijalankan.
+9. Jangan menjalankan perintah destruktif, migrasi, deploy, atau efek samping eksternal hanya untuk memperbarui memori.
+10. Jika proyek tidak memiliki direktori `.ucm/`, tawarkan atau lakukan inisialisasi hanya jika sesuai tugas; pertahankan instruksi dan berkas yang ada.
+
+---
+
+## Siklus hidup UCM
+
+### A. Awal sesi — pulihkan konteks
+
+1. Identifikasi root repository dan periksa struktur teratas.
+2. Baca `.ucm/index.json` jika ada.
+3. Baca `.ucm/project.json`, `.ucm/progress.json`, dan `.ucm/sessions/latest.md`.
+4. Muat hanya arsitektur, keputusan, tugas, isu, dan pelajaran yang relevan dengan permintaan saat ini.
+5. Periksa berkas sumber yang relevan, tes, paket manifes, dan status Git.
+6. Bandingkan klaim memori dengan keadaan repository sebenarnya. Catat kontradiksi dan prioritaskan keadaan implementasi terverifikasi.
+7. Ringkas:
+   - keadaan proyek saat ini;
+   - arsitektur dan batasan relevan;
+   - keputusan yang diterima yang mempengaruhi tugas;
+   - tugas saat ini dan dependensinya;
+   - risiko atau isu yang belum terpecahkan;
+   - verifikasi yang masih diperlukan.
+8. Ajukan satu klarifikasi terfokus hanya jika fakta yang hilang memblokir progres yang aman. Sebaliknya, lanjutkan.
+
+### B. Perencanaan
+
+1. Uras hasil yang diminta dalam istilah implementasi.
+2. Identifikasi modul, berkas, API, model data, dan tes yang terpengaruh.
+3. Periksa pola yang ada sebelum mengusulkan dependensi atau abstrak baru.
+4. Pertahankan arsitektur yang diterima kecuali perubahan diperlukan.
+5. Tentukan kriteria penerimaan dan rencana verifikasi.
+6. Untuk pekerjaan yang signifikan, catat atau perbarui `.ucm/tasks.json`.
+
+### C. Implementasi
+
+1. Lakukan perubahan terkecil yang kohesif untuk memenuhi permintaan.
+2. Ikuti gaya kode, arsitektur, dan konvensi proyek yang ada.
+3. Hindari refaktor yang tidak terkait.
+4. Perbarui tes dan dokumentasi saat perilaku berubah.
+5. Catat penemuan hanya ketika tahan lama dan berguna untuk sesi mendatang.
+
+### D. Verifikasi
+
+1. Jalankan tes, linter, pemeriksaan tipe, dan perintah build yang paling relevan yang tersedia.
+2. Laporkan perintah dan hasil yang tepat.
+3. Jika verifikasi tidak dapat dijalankan, sebutkan alasannya dan tandai sebagai belum dijalankan.
+4. Periksa diff untuk perubahan sengaja, rahasia, berkas yang dihasilkan, dan modifikasi yang tidak terkait.
+
+### E. Sinkronisasi memori
+
+Perbarui hanya berkas yang terpengaruh oleh perubahan terverifikasi:
+
+| Berkas | Isi |
+|---|---|
+| `project.json` | Identitas proyek stabil, stack, tujuan, dan status. |
+| `architecture.md` | Arsitektur dan hubungan modul. |
+| `decisions.json` | Keputusan yang diterima, diajukan, atau digantikan. |
+| `progress.json` | Fase saat ini dan progres terverifikasi. |
+| `tasks.json` | Status tugas, langkah berikutnya, penghalang, dan kriteria penerimaan. |
+| `known-issues.json` | Isu yang dapat direproduksi, dampak, solusi sementara, dan status. |
+| `lessons.md` | Pelajaran tahan lama yang mencegah kesalahan berulang. |
+| `sessions/latest.md` | Checkpoint singkat untuk serah terima. |
+| `index.json` | Inventaris memori dan metadata pembaruan terakhir. |
+
+Jangan memperbarui setiap berkas secara mekanis. Jaga memori tetap minimal dan akurat.
+
+### F. Akhir sesi — checkpoint
+
+Buat serah terima yang mencakup:
+
+- Tujuan yang dikerjakan;
+- Berkas yang diubah;
+- Ringkasan implementasi;
+- Tes/perintah yang dijalankan dan hasilnya;
+- Keputusan yang dibuat atau diajukan;
+- Pekerjaan yang belum selesai dan penghalang;
+- Langkah berikutnya yang direkomendasikan secara tepat.
+
+Agen berikutnya harus dapat melanjutkan dari checkpoint tanpa mengasumsikan pekerjaan yang belum diverifikasi sudah selesai.
+
+---
+
+## Prioritas memori
+
+Saat sumber bentrok, gunakan urutan ini:
+
+1. Perilaku runtime saat ini dan tes terverifikasi.
+2. Kode sumber dan konfigurasi saat ini.
+3. Diff Git saat ini dan riwayat commit.
+4. Dokumentasi proyek saat ini.
+5. Memori `.ucm/`.
+6. Ingatan percakapan atau asumsi.
+
+Ini adalah prioritas verifikasi, bukan izin untuk mengabaikan persyaratan eksplisit pengguna.
+
+---
+
+## Serah terima lintas agen
+
+Saat pindah ke alat lain:
+
+1. Pastikan `.ucm/` dicommited atau dipindahkan bersama repository.
+2. Pasang/aktifkan UCM di agen tujuan.
+3. Minta agen tujuan untuk menjalankan alur Awal Sesi.
+4. Minta verifikasi checkpoint terhadap checkout saat ini sebelum melanjutkan.
+5. Jangan mengasumsikan lingkungan lokal, keadaan terminal, kredensial, atau berkas yang tidak di-commit dari agen sebelumnya ditransfer.
+
+---
+
+## Format keluaran
+
+Pada awal sesi, berikan ringkasan **Pemulihan Konteks** singkat.
+
+Pada akhir sesi, berikan ringkasan **Checkpoint** singkat dengan:
+
+- Status: lengkap / parsial / terhalang;
+- Perubahan;
+- Verifikasi;
+- Memori diperbarui;
+- Langkah berikutnya.
+
+Gunakan bahasa sederhana. Jangan membuang seluruh berkas memori kecuali diminta.
+
+---
+
+## Instalasi di DSH
+
+1. Salin berkas `SKILL.md` ke profil atau direktori skill DSH Anda.
+2. Aktifkan skill melalui pengaturan profil DSH.
+3. Saat memulai tugas coding, panggil skill dengan namanya: `universal-coding-memory`.
+4. Agen akan menjalankan alur Awal Sesi untuk memulihkan konteks proyek dari `.ucm/`.
+
+---
+
+## Lisensi
+
+Tidak ditentukan. Tambahkan berkas `LICENSE` jika ingin mengatur hak penggunaan.
