@@ -14,7 +14,8 @@
     "SKILL.md",
     "README.md",
     "locale/*.json",
-    "icon.svg"
+    "icon.svg",
+    ".agents/**"
   ],
   "dsh": {
     "bundle": {
