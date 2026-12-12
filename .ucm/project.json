@@ -1,0 +1,7 @@
+{
+  "name": "ucm-skill",
+  "stack": ["DSH bundle", "Cordis agent preset", "SKILL.md workflow"],
+  "purpose": "Agent skill untuk memori proyek portable antar sesi coding di DeepSeek Harness.",
+  "status": "active",
+  "initializedAt": "2026-12-12T22:30:00+07:00"
+}

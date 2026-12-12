@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-12-12T22:30:00+07:00",
+  "decisions": [
+    {
+      "id": "dec-001",
+      "title": "Paket bundle bernama @asepdev/ucm-skill (bukan @local)",
+      "status": "accepted",
+      "date": "2026-12-12",
+      "rationale": "Mengikuti identitas pengembang GitHub `asepdev`, bukan namespace template default `@local`.",
+      "impact": "Nama paket tertera di package.json dan terdaftar di DSH sebagai @asepdev/ucm-skill"
+    },
+    {
+      "id": "dec-002",
+      "title": "ghp.txt tidak di-commit ke GitHub",
+      "status": "accepted",
+      "date": "2026-12-12",
+      "rationale": "File berisi token GitHub pribadi. Tercantum di .gitignore dan dihapus dari README untuk menghindari exposur rahasia.",
+      "impact": "ghp.txt ada di working tree lokal tetapi tidak akan pernah terpush ke GitHub"
+    },
+    {
+      "id": "dec-003",
+      "title": "Agent preset `ucm` sebagai pasangannya, bukan plugin tool",
+      "status": "accepted",
+      "date": "2026-12-12",
+      "rationale": "UCM adalah workflow instruksi (SKILL.md), bukan kode runtime. Agent preset dengan persona adalah cara yang sesuai untuk memaksa agen mengikuti siklus hidup UCM.",
+      "impact": "Preset `ucm` tersedia di komposisi agent setelah bundle diinstall"
+    }
+  ]
+}

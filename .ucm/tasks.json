@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-12-12T22:30:00+07:00",
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Init .ucm/ oleh skill UCM",
+      "status": "completed",
+      "acceptanceCriteria": [
+        "project.json, index.json, architecture.md, decisions.json, progress.json, tasks.json, sessions/latest.md ada"
+      ]
+    },
+    {
+      "id": "task-002",
+      "title": "Commit dan push .ucm/ ke GitHub",
+      "status": "pending",
+      "acceptanceCriteria": [
+        "Semua berkas .ucm/ di-commit dan di-push ke origin/main"
+      ]
+    },
+    {
+      "id": "task-003",
+      "title": "Uji agent preset `ucm` dalam sesi coding baru",
+      "status": "pending",
+      "acceptanceCriteria": [
+        "Preset `ucm` dipilih saat membuat sesi agent",
+        "SKILL.md diikuti dalam siklus hidup coding"
+      ]
+    }
+  ]
+}
