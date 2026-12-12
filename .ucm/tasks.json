@@ -13,7 +13,7 @@
     {
       "id": "task-002",
       "title": "Commit dan push .ucm/ ke GitHub",
-      "status": "pending",
+      "status": "completed",
       "acceptanceCriteria": [
         "Semua berkas .ucm/ di-commit dan di-push ke origin/main"
       ]

@@ -7,10 +7,10 @@
     "Bundle DSH diinstall dan aktif di profil desktop",
     "Nama paket diubah dari @local → @asepdev/ucm-skill",
     "Referensi ghp.txt dihapus dari README",
-    ".ucm/ diinisialisasi oleh skill UCM (sesi ini)"
+    ".ucm/ diinisialisasi oleh skill UCM (sesi ini)",
+    ".ucm/ di-commit dan di-push ke https://github.com/asepdev/ucm-skill.git"
   ],
   "nextSteps": [
-    "Commit dan push .ucm/ ke GitHub",
     "Uji agent preset `ucm` dalam sesi coding baru"
   ],
   "blockers": []
