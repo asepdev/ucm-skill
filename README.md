@@ -1,8 +1,19 @@
 # Universal Coding Memory (UCM) — Dokumentasi Pengguna
 
-Skill **Universal Coding Memory (UCM)** adalah workflow skill untuk DeepSeek Harness (DSH) yang menjaga memori proyek portable, sehingga agen AI yang berbeda dapat melanjutkan pekerjaan tanpa terus-menerus menemukan kembali seluruh konteks proyek.
+Skill **Universal Coding Memory (UCM)** adalah workflow skill untuk **semua AI coding agent** (DeepSeek Harness, Antigravity, Claude Code, Codex, Cursor, Cline, Gemini, Qwen, Kimi, dll) yang menjaga memori proyek portable, sehingga agen AI yang berbeda dapat melanjutkan pekerjaan tanpa terus-menerus menemukan kembali seluruh konteks proyek.
 
 UCM adalah **workflow, bukan sumber kebenaran alternatif**. Kode sumber, konfigurasi, tes, dan perilaku runtime yang ada di repository tetap otoritatif.
+
+---
+
+## Fitur Baru: Bahasa User-Friendly
+
+UCM sekarang menyertakan skill **`ucm-user-friendly`** yang memastikan output web/UI menggunakan bahasa awam, bukan jargon developer:
+
+- Error messages: "Session expired. Please sign in again." (bukan "401 Unauthorized: expired JWT")
+- Feature descriptions: "Lets you securely manage your data from anywhere" (bukan "RESTful CRUD API with JWT auth")
+- Settings labels: "Use backup connection if main one fails" (bukan "Enable WebSocket fallback")
+- Empty states: "No projects yet. Create your first project to get started." (bukan "No data found")
 
 ---
 
@@ -155,11 +166,67 @@ Gunakan bahasa sederhana. Jangan membuang seluruh berkas memori kecuali diminta.
 
 ---
 
-## Instalasi di DSH
+## Instalasi
 
-UCM sekarang dikemas sebagai **bundle DSH** yang dapat diinstall melalui `plugin_manager`, bukan sekadar menyalin `SKILL.md`.
+### Metode 1: npm Installer (Direkomendasikan — Multi-Agent)
 
-### Langkah instalasi
+Satu perintah menginstall UCM ke semua agent yang terdeteksi:
+
+```bash
+npx ucm-ai
+```
+
+Installer akan:
+1. Mendeteksi agent terinstall (DSH, Antigravity, Claude Code, Codex, Cursor, Cline, Gemini, Qwen, Kimi, dll)
+2. Menanyakan agent mana yang ingin diinstall
+3. Menyalin skill folders ke lokasi config masing-masing agent
+4. Menambahkan pointer block ke entry file (CLAUDE.md, AGENTS.md, GEMINI.md, dll)
+
+**Update:** `npx ucm-ai --update`  
+**Hapus:** `npx ucm-ai --remove`
+
+### Metode 2: Skills Directory (Generic)
+
+```bash
+npx skills add asepdev/ucm-skill
+```
+
+### Metode 3: Plugin Doors (Per-Agent)
+
+| Agent | Command |
+|---|---|
+| **DeepSeek Harness (DSH)** | `dsh plugin --profile desktop add ucm-ai` atau UI: Plugins → Add plugin → `ucm-ai` |
+| **Antigravity (agy)** | `agy plugin install https://github.com/asepdev/ucm-skill` |
+| **Claude Code** | `/plugin marketplace add https://github.com/asepdev/ucm-skill` lalu `/plugin install ucm@ucm-skill` |
+| **Codex** | `codex plugin marketplace add asepdev/ucm-skill` lalu `codex plugin add ucm@ucm-skill` |
+| **Cursor** | `agent plugin marketplace add https://github.com/asepdev/ucm-skill` lalu Customize → Install |
+| **Cline** | `cline plugin install https://github.com/asepdev/ucm-skill.git` |
+| **Gemini CLI** | `gemini plugin add ucm-ai` |
+| **Qwen Code** | Via installer: `npx ucm-ai` (menulis ke `.qwen/skills/`) |
+| **Kimi Code** | `/plugins install https://github.com/asepdev/ucm-skill` |
+| **OpenCode** | `opencode plugin add ucm-ai` |
+| **Pi** | `pi install git:github.com/asepdev/ucm-skill` |
+
+### Metode 4: Single File (No Install)
+
+Copy `UCM.md` ke project Anda, tambahkan pointer block ke entry file (CLAUDE.md/AGENTS.md/GEMINI.md/QWEN.md):
+
+```md
+<!-- ucm:start -->
+## Universal Coding Memory (UCM)
+For portable project memory across AI coding sessions:
+- Core: `skills/ucm-core/SKILL.md`
+- User-Friendly Output: `skills/ucm-user-friendly/SKILL.md`
+Before starting a coding session, follow the core's "Session Start" section: recover context from `.ucm/`, verify against source, then proceed.
+To update UCM later: run `npx ucm-ai --update` or download `UCM.md` again.
+<!-- ucm:end -->
+```
+
+---
+
+### Instalasi di DSH (Bundle Method)
+
+UCM juga dikemas sebagai **bundle DSH** untuk instalasi via `plugin_manager`:
 
 1. **Clone repository ini**
    ```powershell
@@ -168,33 +235,31 @@ UCM sekarang dikemas sebagai **bundle DSH** yang dapat diinstall melalui `plugin
    ```
 
 2. **Install bundle melalui DSH**
-   Buka DSH, lalu jalankan perintah berikut (ganti `<path-ke-folder>` dengan path absolut ke folder repo ini):
    ```powershell
    plugin_manager action: install_bundle, target: "<path-ke-folder-ucm-skill>"
    ```
-   Atau melalui UI: **Plugins > Add plugin** → pilih folder repo ini.
+   Atau UI: **Plugins > Add plugin** → pilih folder repo ini.
 
-3. **Verifikasi instalasi**
-   Pastikan bundle `@asepdev/ucm-skill` muncul di **Plugins** dan agent preset `ucm` tersedia untuk dipilih dalam komposisi agent.
+3. **Verifikasi** — Bundle `@asepdev/ucm-skill` muncul di **Plugins**, preset `ucm` tersedia.
 
-4. **Aktifkan agent preset UCM**
-   Pilih preset `ucm` saat membuat sesi agent baru, atau tambahkan preset `ucm` ke komposisi agent yang ada.
+---
 
-5. **Gunakan skill UCM**
-   Saat memulai tugas coding, aktifkan skill dengan namanya: `universal-coding-memory`. Agen akan menjalankan alur Awal Sesi untuk memulihkan konteks proyek dari `.ucm/`.
-
-### Struktur bundle
+### Struktur Project
 
 | Berkas | Fungsi |
 |---|---|
-| `package.json` | Manifes bundle dengan `dsh.bundle.patch` |
-| `cordis.patch.yml` | Patch Cordis: memasukkan agent preset `ucm` dengan persona UCM |
-| `index.js` | Host entry point untuk bundle |
-| `locale/en.json` | Metadata tampilan: title, description, detail |
-| `icon.svg` | Ikon bundle |
-| `SKILL.md` | Definisi skill UCM (workflow instruksi untuk agen) |
-| `.agents/skills/ucm-skill/SKILL.md` | Skill entry untuk skill-filesystem provider |
-| `README.md` | Dokumentasi pengguna ini |
+| `package.json` | npm package manifest dengan CLI entry `bin/ucm-ai.js` |
+| `bin/ucm-ai.js` | CLI installer multi-agent |
+| `UCM.md` | Core workflow single-file (fallback tanpa install) |
+| `VERSION` | Versi rilis |
+| `skills/ucm-core/SKILL.md` | Core workflow skill |
+| `skills/ucm-user-friendly/SKILL.md` | User-friendly language skill |
+| `.agents/skills/ucm-core/SKILL.md` | Skill entry untuk skill-filesystem (DSH) |
+| `.agents/skills/ucm-user-friendly/SKILL.md` | Skill entry untuk skill-filesystem (DSH) |
+| `cordis.patch.yml` | DSH bundle patch (agent preset `ucm`) |
+| `index.js` | DSH bundle host entry |
+| `locale/en.json` | DSH bundle metadata |
+| `icon.svg` | DSH bundle icon |
 
 ---
 
