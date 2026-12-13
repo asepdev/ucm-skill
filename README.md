@@ -193,8 +193,41 @@ UCM sekarang dikemas sebagai **bundle DSH** yang dapat diinstall melalui `plugin
 | `locale/en.json` | Metadata tampilan: title, description, detail |
 | `icon.svg` | Ikon bundle |
 | `SKILL.md` | Definisi skill UCM (workflow instruksi untuk agen) |
+| `.agents/skills/ucm-skill/SKILL.md` | Skill entry untuk skill-filesystem provider |
 | `README.md` | Dokumentasi pengguna ini |
 
+---
+
+## Penggunaan dengan Antigravity IDE (agy)
+
+Antigravity CLI (`agy`) terhubung ke DSH melalui **ACP (Agent Client Protocol)**. Agar skill UCM tersedia saat menggunakan Antigravity IDE:
+
+1. **Pastikan bundle terinstall di profil DSH** yang menjalankan ACP server
+2. **Buka workspace/repo ini** di Antigravity IDE (atau `cd` ke folder ini lalu jalankan `agy`)
+3. **Skill otomatis terdeteksi** karena skill-filesystem memindai `.agents/skills/` di root project
+4. **Load skill di session ACP** dengan perintah:
+   ```
+   skill universal-coding-memory
+   ```
+   Atau via tool call dari agent yang berjalan melalui ACP.
+
+### Alur kerja dengan Antigravity
+
+```bash
+# 1. Install bundle di DSH (sekali saja)
+plugin_manager action: install_bundle, target: "/path/ke/ucm-skill"
+
+# 2. Jalankan DSH dengan ACP enabled (profil desktop sudah include ACP)
+dsh --profile desktop
+
+# 3. Di terminal lain, connect dengan Antigravity
+agy acp --port <port-acp-dsh>
+
+# 4. Di Antigravity IDE, load skill
+skill universal-coding-memory
+```
+
+> **Catatan:** Skill UCM bersifat **workspace-local**. Skill hanya terdeteksi saat session DSH dibuka di workspace yang berisi `.agents/skills/ucm-skill/`. Untuk project lain, copy folder `.agents/skills/ucm-skill/` ke root project tersebut.
 
 ---
 
